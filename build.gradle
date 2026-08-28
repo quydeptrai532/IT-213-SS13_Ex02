@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.rikkei.mcp'
+version = '1.0.0'
+description = 'RikkeiExpress - 3-Layer Defense Filter & Structured Log Extraction'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    // Test chính là lớp main() tự chạy (LogisticsSecurityValidatorTest), không phải JUnit
+    failOnNoDiscoveredTests = false
+}
